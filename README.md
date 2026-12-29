@@ -1,68 +1,57 @@
-# edit-director
+# Edit Director
 
-**The judgement layer for video work.** It decides what the film is before anything is
-generated, then grades the finished cut against that decision.
+**What it makes:** the editor's and director's judgement for any video you make with AI or a camera.
+Before anything is generated it writes the plan (`EDIT-DOCTRINE.md`): what the piece is about, the beats
+and where they turn, and a shot list in real film vocabulary. After you cut, it grades the edit like a
+professional editor: every cut scored on Walter Murch's rule of six, the scene turns checked, the rhythm
+measured, the audio gated, and a numbered fix list with the reason for each fix.
 
-Every other video tool is a hand. This is the decision.
+The rules come from the craft books (Murch, Dmytryk, Pearlman, Block, Katz, Mascelli, Mamet, Lumet,
+Eisenstein, McKee), summarised in our own words in `references/sources.md`.
 
-Generation is cheap and getting cheaper. Judgement is not. A cut almost never fails because
-a shot was badly generated; it fails because nobody decided what the piece was, how long a
-beat should hold, or what the ending is.
+## What you need
 
-## Install
+| Need | Why | Cost |
+|---|---|---|
+| Claude Code | runs the skill | your plan |
+| ffmpeg + ffprobe on PATH | cut detection, audio gate, frame sheets | free |
+| Python 3 | the two checking tools in `bin/` | free |
+| Optional: a video analyzer skill (e.g. `ai-video-analyzer`, Gemini key) | timestamps, speech, on-screen text | Gemini free tier |
+| Optional: the `cinematic-bible` skill | shot techniques and prompt phrases for each planned shot | free |
 
-```bash
-git clone https://github.com/guyaga/edit-director.git ~/.claude/skills/edit-director
+No API key is needed for planning or critique.
+
+## Install (paste into Claude Code)
+
+```
+Install the edit-director skill: clone https://github.com/guyaga/edit-director into ~/.claude/skills/edit-director
+(on Windows: %USERPROFILE%\.claude\skills\edit-director). Then check that ffmpeg, ffprobe and python run,
+and tell me in plain words what is missing and how to install it.
 ```
 
-Restart Claude Code. That is the whole install. To remove it, delete the folder.
+Missing ffmpeg? Windows `winget install Gyan.FFmpeg`, Mac `brew install ffmpeg`, Linux `sudo apt install ffmpeg`.
 
-## Use it
+## First requests to try
 
-| Say | It does |
-|---|---|
-| `plan this video` | writes `EDIT-DOCTRINE.md`, the brief every other tool reads |
-| `log my footage` | turns a folder of clips into a searchable library |
-| `build the narrative base` | assembles structure first, ugly on purpose |
-| `critique my cut` | grades the cut against its own doctrine, returns a fix list |
-| `finish this` | titles, narration, then the delivery gates |
+- "Plan a 30 second vertical ad for my product, with a shot list."
+- "Critique my cut: `final.mp4`." (it measures, looks, scores and gives a fix list)
+- "Why does this edit feel flat?"
+- "Is this ready to deliver?"
 
-Start with **`plan a 30 second video about <your thing>`**. You will be asked a few questions
-you probably have not thought about, and the file you get back is worth more than the next
-clip you generate.
+## The tools inside
 
-## What it carries
+- `references/directors-questions.md`: the questions a director answers before shooting (plan mode).
+- `references/shot-vocabulary.md`: sizes, angles, moves, composition, and the shot-list row format.
+- `references/critique-checklist.md`: the rule-of-six rubric per cut, Dmytryk's checks, scene turns, report format.
+- `references/rhythm-checks.md` + `bin/cut_rhythm.py`: shot lengths, cut rate, measurable rhythm flags.
+- `references/ai-video.md`: generated shots, continuity across generations, shots per idea, Reels/TikTok retention.
+- `bin/gate_audio.py`: catches silent or badly levelled renders.
 
-- **References** on story arc, conflict and shot selection, pacing, rhythm and time, audio,
-  and the working process. Each loads only for the decision being made.
-- **Templates** for the doctrine and the footage log.
-- **`bin/gate_audio.py`** — a silence and level gate. Timed audio filters run against the
-  source timeline, not the clip you cut, so pieces can come out silent while a music bed
-  hides it completely. This catches that. Run it before anybody sees the cut.
+```bash
+python bin/cut_rhythm.py cut.mp4 --short-form
+python bin/gate_audio.py cut.mp4
+```
 
-## The rules it enforces
+## Updating
 
-Not preferences. Each one comes from a cut that shipped broken.
-
-- A reaction needs time to land. An action beat does not. Never cut them at the same length.
-- Constant cut rate is not pace. **Change** of rate is pace.
-- Choose shot size from the conflict, not from a desire for variety.
-- Never cut to music with no phrase structure.
-- Never trim to hide a glitch. Regenerate it instead.
-- Gate every piece for silence before anyone sees it.
-- The first version it gives you is never the good one.
-
-## Requirements
-
-Python 3 and ffmpeg on PATH for the gates. Everything else is text.
-
-Works well alongside `ai-video-editor`, `ai-video-analyzer`, `hyperframes` and the Seedance
-skills — see [video-studio](https://github.com/guyaga/video-studio) for the full pipeline.
-
-## Further reading
-
-Informed by Walter Murch's *In the Blink of an Eye* and Ross Hockrow's *Out of Order:
-Storytelling Techniques for Video and Cinema Editors*. Both worth owning. Everything here is
-written independently of them.
-
-MIT © Guy Aga · [bestguy.ai](https://bestguy.ai)
+`cd ~/.claude/skills/edit-director && git pull`

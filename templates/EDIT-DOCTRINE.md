@@ -6,6 +6,15 @@
 ## The one-liner
 <What this piece is, in one sentence a stranger would understand.>
 
+## Director's answers (references/directors-questions.md)
+- **What it is about** (theme, one line, not the plot): <...>
+- **Controlling idea** (value + cause): <...>
+- **The viewer feels, at the end:** <one word>
+- **Protagonist and want:** <...>   **In the way:** <...>
+- **The gap / the turn** (expected vs what happens): <...>
+- **Told without words** (the piece as plain images): <...>
+- **Visual progression** (sizes, angles or lens across the piece, and the release): <...>
+
 ## The device
 <The single structural idea that makes this a piece rather than a montage.
 The model will not invent this. Write it here or the piece will drift.>
@@ -30,6 +39,14 @@ The model will not invent this. Write it here or the piece will drift.>
 
 **What the viewer knows, and when:**
 <Any reveal, and the moment it lands.>
+
+---
+
+## Beats (value charge and intensity)
+
+| Beat | Value at stake | In → out (+/−) | Story intensity 0-10 | Visual contrast plan (Block) | Montage method |
+|---|---|---|---|---|---|
+| | | | | | |
 
 ---
 
@@ -87,16 +104,18 @@ The model will not invent this. Write it here or the piece will drift.>
 
 ## Shot list
 
-| # | Scene | Shot size | Description | Hold | Source |
-|---|---|---|---|---|---|
-| 1 | | | | | generate / footage |
+Vocabulary: references/shot-vocabulary.md (or the `cinematic-bible` skill, if installed, for each shot's technique).
+
+| # | Beat | Feeling | Size | Angle | Move | Composition / light | Hold | Cut in (reason) | Prompt phrase or source |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | | | | | | | s | | generate / footage |
 
 ---
 
 ## Definition of done
 
 - [ ] Narrative base watched end to end, and it works without music
-- [ ] `critique` run, fix list cleared
+- [ ] `critique` run (rule-of-six scored cuts, scenes turn, rhythm flags), fix list cleared
 - [ ] Silence and level gate passed
 - [ ] One frame rate across the timeline
 - [ ] Captions checked against the spoken words, not the script
