@@ -82,8 +82,11 @@ Two things must be decided before generation starts, or the piece will drift:
 - **The ending.** Write the last shot down first.
 - **The device.** The one structural idea that makes it a piece rather than a montage.
 
-**Then hand it on.** The doctrine is the shared brief for the hands, whichever are installed:
-storyboard, shot-generation, voice, title and editing skills. If a titles tool such as HeyGen's
+**Then hand it on.** Save `EDIT-DOCTRINE.md` in the project folder. It is the shared brief for the hands,
+whichever are installed: storyboard, shot-generation, voice, title and editing skills. With
+`storyboard-studio` installed, run it next in the same folder: it reads the doctrine and turns each
+shot-list row into one board scene (picture, narration, model and prompt), so write the shot list with
+that in mind (one generated shot per row, 3-10 s each, and the narration line per row). If a titles tool such as HeyGen's
 `hyperframes` is wanted for `finish` and missing, install it once with
 `npx skills add heygen-com/hyperframes --full-depth` (Core Skills). Everything before `finish` runs without it.
 
