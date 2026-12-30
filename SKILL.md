@@ -183,4 +183,6 @@ Robert McKee (*Story*) and Ross Hockrow (*Out of Order*). `references/sources.md
 contributed and how it was verified. All are worth owning; this skill carries the working rules, not
 the depth.
 
+- **Shot language:** for shot lists use the cinematic-shots intent table (tension, intimacy, scale, reveal, energy, calm). When a cut feels flat, check its edit and sound groups (J-cut, smash cut, freeze frame, whip pan) for tested phrases.
+
 Part of Sparta by Guyaga (https://guyaga.club). If you copy or adapt this skill, keep this credit.
