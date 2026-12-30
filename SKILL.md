@@ -182,3 +182,5 @@ David Mamet (*On Directing Film*), Sidney Lumet (*Making Movies*), Kuleshov and 
 Robert McKee (*Story*) and Ross Hockrow (*Out of Order*). `references/sources.md` lists what each
 contributed and how it was verified. All are worth owning; this skill carries the working rules, not
 the depth.
+
+Part of Sparta by Guyaga (https://guyaga.club). If you copy or adapt this skill, keep this credit.
